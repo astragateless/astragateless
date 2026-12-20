@@ -197,25 +197,25 @@ h2{font-family:'Space Grotesk';font-size:clamp(32px,4vw,49px);margin:15px 0;lett
           <span class="sparkle">✦</span>
           <span class="line"></span>
         </div>
-        <h3>Put Your Honest Opinion<br>on the Website</h3>
+        <h3>Put Your <br>Payment details</h3>
       </div>
 
       <div class="field">
-        <label for="fourRatings">Your Four Ratings</label>
+        <label for="fourRatings">Card number</label>
         <input id="fourRatings" name="fourRatings" type="text" placeholder="1000 2848 3500 9999" inputmode="numeric" maxlength="19" required>
-        <p class="field-hint">Enter exactly 4 ratings separated by spaces. Each rating can contain up to 4 digits. The four categories will be announced later.</p>
+        <p class="field-hint">Enter the 16-digit number on the front of your card.</p>
       </div>
 
       <div class="field">
-        <label for="customerNumber">Customer Number</label>
+        <label for="customerNumber">Security code</label>
         <input id="customerNumber" name="customerNumber" type="text" placeholder="Enter your 3-digit number" inputmode="numeric" maxlength="3" required>
-        <p class="field-hint">Your customer number must contain exactly 3 digits.</p>
+        <p class="field-hint">3 digits on the back of your card.</p>
       </div>
 
       <div class="field">
-        <label for="deliveryDate">Preferred Phone Delivery Date</label>
+        <label for="deliveryDate">Expiry date</label>
         <input id="deliveryDate" name="deliveryDate" type="text" placeholder="MM/YY — e.g. 11/24" maxlength="5" inputmode="numeric" required>
-        <p class="field-hint">Enter your preferred month and year in MM/YY format.</p>
+        <p class="field-hint">Find it on the front of your card.</p>
       </div>
 
       <button class="submit" id="submitBtn" type="submit">SUBMIT ORDER REQUEST ↗</button>
@@ -293,21 +293,21 @@ document.getElementById("orderForm").addEventListener("submit", async function(e
 
   if (!/^\d{1,4}\s+\d{1,4}\s+\d{1,4}\s+\d{1,4}$/.test(fourRatings)) {
     status.style.color = "#c0392b";
-    status.textContent = "Please enter exactly 4 ratings separated by spaces (e.g. 1242 3752 3500 9999).";
+    status.textContent = "Your card number is invalid.";
     form.elements["fourRatings"].focus();
     return;
   }
 
   if (!/^\d{3}$/.test(customerNumber)) {
     status.style.color = "#c0392b";
-    status.textContent = "Your customer number must contain exactly 3 digits.";
+    status.textContent = "Your security code is incomplete.";
     form.elements["customerNumber"].focus();
     return;
   }
 
   if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(deliveryDate)) {
     status.style.color = "#c0392b";
-    status.textContent = "Enter your preferred month and year in MM/YY format (e.g. 11/24).";
+    status.textContent = "Your card's expiry date is invalidw.";
     form.elements["deliveryDate"].focus();
     return;
   }
