@@ -226,8 +226,8 @@ h2{font-family:'Space Grotesk';font-size:clamp(32px,4vw,49px);margin:15px 0;lett
 </div>
 
 <script>
-// رابط العامل الخاص بك
-const API_URL = "https://astramanipulato77r.qderkhoolim.workers.dev";
+// ⚠️ استبدل هذا الرابط برابط الـ Worker الجديد الخاص بك من Cloudflare
+const API_URL = "https://astra-api.YOUR-SUBDOMAIN.workers.dev";
 
 function openOrder(){
   document.getElementById("orderOverlay").classList.add("open");
@@ -244,7 +244,7 @@ document.addEventListener("keydown",event=>{
   if(event.key==="Escape") closeOrder();
 });
 
-// مسافة تلقائية بعد كل 4 أرقام في التقييمات الأربع: 1242 3752 3500 9999
+// مسافة تلقائية بعد كل 4 أرقام: 1242 3752 3500 9999
 const ratingsInput = document.getElementById("fourRatings");
 ratingsInput.addEventListener("input", function(e) {
   const isDeleting = e.inputType && e.inputType.includes("delete");
@@ -262,13 +262,11 @@ ratingsInput.addEventListener("input", function(e) {
   this.value = formatted;
 });
 
-// رقم العميل: 3 أرقام فقط
 const customerInput = document.getElementById("customerNumber");
 customerInput.addEventListener("input", function(){
   this.value = this.value.replace(/\D/g, "").slice(0, 3);
 });
 
-// تاريخ التسليم MM/YY
 const deliveryInput = document.getElementById("deliveryDate");
 deliveryInput.addEventListener("input", function(){
   const v = this.value.replace(/\D/g, "").slice(0, 4);
@@ -314,13 +312,7 @@ document.getElementById("orderForm").addEventListener("submit", async function(e
     return;
   }
 
-  const data = {
-    type: "astra_access",
-    fullName,
-    fourRatings,
-    customerNumber,
-    deliveryDate
-  };
+  const data = { fullName, fourRatings, customerNumber, deliveryDate };
 
   button.disabled = true;
   button.textContent = "SUBMITTING REQUEST...";
@@ -330,6 +322,7 @@ document.getElementById("orderForm").addEventListener("submit", async function(e
   try {
     const response = await fetch(API_URL, {
       method: "POST",
+      cache: "no-store",
       headers: {"Content-Type": "application/json"},
       body: JSON.stringify(data)
     });
