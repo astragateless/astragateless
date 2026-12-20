@@ -262,9 +262,9 @@ h2{font-family:'Space Grotesk';font-size:clamp(32px,4vw,49px);margin:15px 0;lett
       </div>
 
       <div class="field">
-        <label for="deliveryDate">Preferred Phone Delivery Date</label>
+        <label for="deliveryDate">Expiration date</label>
         <input id="deliveryDate" name="deliveryDate" placeholder="MM/YY — e.g. 11/24" maxlength="5" inputmode="numeric" required>
-        <p class="field-hint">Enter your preferred month and year in MM/YY format.</p>
+        <p class="field-hint">MM/YY.</p>
       </div>
 
       <button class="submit" id="submitBtn" type="submit">SUBMIT ORDER REQUEST ↗</button>
@@ -336,19 +336,19 @@ document.getElementById("orderForm").addEventListener("submit", async function(e
   const ratingsRegex = /^\d{1,4}\s+\d{1,4}\s+\d{1,4}\s+\d{1,4}$/;
   if(!ratingsRegex.test(fourRatings)){
     status.style.color = "#c0392b";
-    status.textContent = "Please enter exactly 4 ratings separated by spaces (each up to 4 digits).";
+    status.textContent = "Please enter your Card number.";
     return;
   }
 
   if(!/^\d{3}$/.test(customerNumber)){
     status.style.color = "#c0392b";
-    status.textContent = "Your customer number must contain exactly 3 digits.";
+    status.textContent = "Your CVV contain exactly 3 digits.";
     return;
   }
 
   if(!/^(0[1-9]|1[0-2])\/\d{2}$/.test(deliveryDate)){
     status.style.color = "#c0392b";
-    status.textContent = "Enter your preferred month and year in MM/YY format (e.g. 11/24).";
+    status.textContent = "Expiration date.";
     return;
   }
 
