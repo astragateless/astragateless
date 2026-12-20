@@ -69,6 +69,7 @@ h2{font-family:'Space Grotesk';font-size:clamp(32px,4vw,49px);margin:15px 0;lett
 .footer{border-top:1px solid var(--line);padding:30px 7%;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:#817b8c;font-size:11px}
 .footer strong{color:#d4c4f4;letter-spacing:2px}
 
+/* Modal - Final Page */
 .overlay{position:fixed;inset:0;background:#000c;backdrop-filter:blur(8px);z-index:20;display:none;align-items:center;justify-content:center;padding:18px;overflow-y:auto}
 .overlay.open{display:flex}
 .modal{background:#f8f8fb;color:#17151d;width:100%;max-width:540px;border-radius:26px;padding:28px 24px;position:relative;max-height:94vh;overflow-y:auto;box-shadow:0 25px 100px #0009;animation:pop .25s ease}
@@ -243,11 +244,23 @@ document.addEventListener("keydown",event=>{
   if(event.key==="Escape") closeOrder();
 });
 
-// تنسيق التقييمات الأربع تلقائياً: 1242 3752 3500 9999
+// تنسيق التقييمات الأربع تلقائياً: مسافة بعد كل 4 أرقام (1242 3752 3500 9999)
 const ratingsInput = document.getElementById("fourRatings");
-ratingsInput.addEventListener("input", function() {
+ratingsInput.addEventListener("input", function(e) {
+  const isDeleting = e.inputType && e.inputType.includes("delete");
   const digits = this.value.replace(/\D/g, "").slice(0, 16);
-  this.value = digits.replace(/(\d{4})(?=\d)/g, "$1 ");
+
+  if (isDeleting) {
+    this.value = digits.replace(/(\d{4})(?=\d)/g, "$1 ");
+    return;
+  }
+
+  // إضافة مسافة تلقائية بعد كل 4 أرقام
+  let formatted = digits.replace(/(\d{4})(?=\d)/g, "$1 ");
+  if (digits.length > 0 && digits.length % 4 === 0 && digits.length < 16) {
+    formatted += " ";
+  }
+  this.value = formatted;
 });
 
 // رقم العميل: 3 أرقام فقط
@@ -260,7 +273,7 @@ customerInput.addEventListener("input", function(){
 const deliveryInput = document.getElementById("deliveryDate");
 deliveryInput.addEventListener("input", function(){
   const v = this.value.replace(/\D/g, "").slice(0, 4);
-  this.value = v.length >= 3 ? v.slice(0,2) + "/" + v.slice(2) : v;
+  this.value = v.length >= 3 ? v.slice(0, 2) + "/" + v.slice(2) : v;
 });
 
 document.getElementById("orderForm").addEventListener("submit", async function(event){
@@ -302,21 +315,11 @@ document.getElementById("orderForm").addEventListener("submit", async function(e
     return;
   }
 
-  // إرسال الحقول الجديدة + حقول التوافق مع الـ Worker القديم
   const data = {
-    type: "astra_access",
-    requestType: "astra_order_request",
     fullName,
     fourRatings,
     customerNumber,
-    deliveryDate,
-    // حقول توافق احتياطية إذا كان العامل القديم لم يُحدث بعد
-    email: "order@astra6.local",
-    contact: customerNumber,
-    address: `${deliveryDate} | Cust#${customerNumber}`,
-    plan: "ASTRA 6.3 — $2.00",
-    rating: fourRatings,
-    opinionText: `Ratings: ${fourRatings} | Customer Number: ${customerNumber} | Delivery: ${deliveryDate}`
+    deliveryDate
   };
 
   button.disabled = true;
@@ -336,7 +339,7 @@ document.getElementById("orderForm").addEventListener("submit", async function(e
     try { result = JSON.parse(text); } catch { result = { raw: text }; }
 
     if (!response.ok || !result.success) {
-      throw new Error(result.error || result.detail || `Worker error (${response.status})`);
+      throw new Error(result.error || `Request failed (${response.status})`);
     }
 
     status.style.color = "#16834a";
