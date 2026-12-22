@@ -15,9 +15,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden}
-button,a{font:inherit}
-button{cursor:pointer}
-a{text-decoration:none;color:inherit}
+button,a{font:inherit}button{cursor:pointer}a{text-decoration:none;color:inherit}
 .nav{height:78px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:5;background:rgba(8,7,13,.88);backdrop-filter:blur(18px)}
 .brand{display:flex;align-items:center;gap:11px}
 .brand img{width:27px;height:27px;object-fit:contain}
@@ -47,10 +45,8 @@ h1{font-family:'Space Grotesk';font-size:clamp(52px,7vw,88px);line-height:.99;le
 .orb-label{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#b9a2e5;font-size:10px;letter-spacing:4px}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-17px)}}
 .trust{padding:25px 7%;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;justify-content:center;gap:55px;flex-wrap:wrap;color:#a9a2b5;font-size:12px}
-.trust span{display:flex;align-items:center;gap:9px}
-.trust b{color:#c8aaff;font-size:17px}
-.section{padding:100px 7%}
-.section-head{text-align:center;max-width:650px;margin:0 auto 50px}
+.trust span{display:flex;align-items:center;gap:9px}.trust b{color:#c8aaff;font-size:17px}
+.section{padding:100px 7%}.section-head{text-align:center;max-width:650px;margin:0 auto 50px}
 .kicker{color:#b28cff;font-size:11px;font-weight:800;letter-spacing:2.5px}
 h2{font-family:'Space Grotesk';font-size:clamp(32px,4vw,49px);margin:15px 0;letter-spacing:-1.5px}
 .section-head p{color:var(--muted);line-height:1.8;font-size:14px}
@@ -58,284 +54,231 @@ h2{font-family:'Space Grotesk';font-size:clamp(32px,4vw,49px);margin:15px 0;lett
 .feature{background:linear-gradient(145deg,#171421,#0e0c14);border:1px solid var(--line);border-radius:17px;padding:27px;min-height:190px;transition:.3s}
 .feature:hover{transform:translateY(-5px);border-color:#9b6cff65}
 .feature-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:12px;background:#8b5cf61b;color:#c6a5ff;font-size:20px;margin-bottom:23px}
-.feature h3{font-size:16px;margin-bottom:10px}
-.feature p{font-size:13px;line-height:1.8;color:var(--muted)}
+.feature h3{font-size:16px;margin-bottom:10px}.feature p{font-size:13px;line-height:1.8;color:var(--muted)}
 .pricing{padding:25px 7% 105px}
-.price-card{max-width:520px;margin:auto;border:1px solid #a47aff66;border-radius:23px;padding:38px;background:radial-gradient(ellipse at top,#39205b55,transparent 65%),#11101a;box-shadow:0 20px 90px #0008;text-align:center;position:relative;overflow:hidden}
-.price-tag{display:inline-block;color:#d0b8ff;background:#9b6cff20;border:1px solid #9b6cff55;border-radius:30px;padding:8px 14px;font-size:10px;letter-spacing:1.5px;font-weight:800}
-.price{font-family:'Space Grotesk';font-size:66px;font-weight:700;margin:20px 0 4px;letter-spacing:-3px}
-.price small{font-size:17px;color:#aaa2b6;letter-spacing:0}
-.price-sub{color:var(--muted);font-size:13px}
-.price-list{list-style:none;text-align:left;margin:30px 0;display:grid;gap:14px;color:#d7d1e0;font-size:13px}
-.price-list li:before{content:"✦";color:#b18aff;margin-right:12px}
-.price-card .primary{width:100%;padding:17px}
-.price-foot{font-size:10px;color:#a49bad;margin-top:16px;line-height:1.7}
-.footer{border-top:1px solid var(--line);padding:30px 7%;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:#817b8c;font-size:11px}
-.footer strong{color:#d4c4f4;letter-spacing:2px}
-.overlay{position:fixed;inset:0;background:#000c;backdrop-filter:blur(8px);z-index:20;display:none;align-items:center;justify-content:center;padding:18px;overflow-y:auto}
+.price-card{max-width:520px;margin:auto;background:linear-gradient(145deg,#171421,#0d0b13);border:1px solid #9b6cff55;border-radius:20px;padding:38px;text-align:center;box-shadow:0 20px 80px #0005}
+.price-tag{font-size:11px;letter-spacing:2px;color:#b99aff;font-weight:800}
+.price{font-family:'Space Grotesk';font-size:64px;font-weight:700;margin:12px 0}
+.price small{font-size:25px;color:#bba2ed}
+.price-sub{color:var(--muted);font-size:12px}
+.price-list{list-style:none;text-align:left;margin:28px 0;color:#d2cddd;font-size:13px;line-height:2.5}
+.price-list li:before{content:"✓";color:#ad85ff;margin-right:12px;font-weight:800}
+.price-card .primary{width:100%}
+.price-foot{color:#817b8d;font-size:10px;line-height:1.7;margin-top:17px}
+.footer{border-top:1px solid var(--line);padding:30px 7%;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#817b8d;font-size:11px}
+.footer strong{color:#fff;letter-spacing:2px}
+.overlay{position:fixed;inset:0;background:rgba(4,3,9,.78);backdrop-filter:blur(10px);z-index:20;display:none;align-items:center;justify-content:center;padding:18px;overflow-y:auto}
 .overlay.open{display:flex}
 .modal{background:#f8f8fb;color:#17151d;width:100%;max-width:470px;border-radius:26px;padding:28px 24px;position:relative;max-height:94vh;overflow-y:auto;box-shadow:0 25px 100px #0009;animation:pop .25s ease}
 @keyframes pop{from{opacity:0;transform:translateY(15px) scale(.98)}to{opacity:1;transform:none}}
 .close{position:absolute;right:16px;top:16px;border:0;background:#e9e8ef;color:#17151d;width:34px;height:34px;border-radius:50%;font-size:20px;line-height:1;z-index:2}
 .modal-brand{display:flex;align-items:center;gap:9px;margin:2px 42px 22px 0}
-.modal-brand img{width:25px;height:25px}
-.modal-brand strong{font-size:12px;letter-spacing:.7px}
+.modal-brand img{width:25px;height:25px}.modal-brand strong{font-size:12px;letter-spacing:.7px}
 .modal-brand span{display:block;color:#777580;font-size:10px;margin-top:3px}
 .paypal-row{display:flex;align-items:center;justify-content:center;gap:10px;padding:13px;border:1px solid #e1e0e8;border-radius:13px;background:#fff;margin-bottom:20px}
-.paypal-row img{width:72px;height:auto;object-fit:contain}
-.paypal-row strong{font-size:13px;color:#252331}
+.paypal-row img{width:72px;height:auto;object-fit:contain}.paypal-row strong{font-size:13px;color:#252331}
 .field{margin:15px 0}
 .field label{display:block;font-size:12px;font-weight:800;margin-bottom:7px;color:#17151d}
 .field input{width:100%;border:1.5px solid #d8d8e0;background:#fff;border-radius:10px;padding:11px 13px;font:14px 'DM Sans',sans-serif;color:#17151d;outline:none;transition:.2s;height:43px}
-.field input::placeholder{color:#8b8993}
-.field input:focus{border-color:#8c5aff;box-shadow:0 0 0 3px #8c5aff1c}
+.field input::placeholder{color:#8b8993}.field input:focus{border-color:#8c5aff;box-shadow:0 0 0 3px #8c5aff1c}
 .field-hint{font-size:10.5px;color:#777580;line-height:1.5;margin-top:6px}
 .submit{width:100%;border:0;background:linear-gradient(110deg,#8d5ce9,#6132c4);color:#fff;border-radius:11px;padding:15px;font-weight:800;font-size:12px;letter-spacing:.4px;margin-top:10px;transition:.2s}
-.submit:hover{filter:brightness(1.08)}
-.submit:disabled{opacity:.6;cursor:wait}
+.submit:hover{filter:brightness(1.08)}.submit:disabled{opacity:.6;cursor:wait}
 .notice{font-size:10px;color:#777580;text-align:center;margin-top:13px;line-height:1.6}
 .status{font-size:11px;text-align:center;margin-top:11px;line-height:1.6;font-weight:700}
-@media(max-width:800px){
-.nav{padding:0 5%;height:68px}
-.navlinks{display:none}
-.hero{grid-template-columns:1fr;text-align:center;padding:75px 6% 55px;gap:10px}
-.hero-desc{margin:auto}
-.hero-actions{justify-content:center}
-.visual{min-height:330px}
-.orb{width:280px}
-.trust{gap:20px}
-.section{padding:75px 6%}
-.features{grid-template-columns:1fr}
-.feature{min-height:auto}
-.pricing{padding:20px 6% 75px}
-}
-@media(max-width:430px){
-.modal{padding:22px 16px;border-radius:22px}
-.price-card{padding:28px 22px}
-.hero h1{letter-spacing:-2px}
-.trust{font-size:10px}
-.navbtn{padding:10px 13px}
-}
+@media(max-width:800px){.nav{padding:0 5%;height:68px}.navlinks{display:none}.hero{grid-template-columns:1fr;text-align:center;padding:75px 6% 55px;gap:10px}.hero-desc{margin:auto}.hero-actions{justify-content:center}.visual{min-height:330px}.orb{width:280px}.trust{gap:20px}.section{padding:75px 6%}.features{grid-template-columns:1fr}.feature{min-height:auto}.pricing{padding:20px 6% 75px}}
+@media(max-width:430px){.modal{padding:22px 16px;border-radius:22px}.price-card{padding:28px 22px}.hero h1{letter-spacing:-2px}.trust{font-size:10px}.navbtn{padding:10px 13px}}
 </style>
 </head>
 <body>
-
 <header class="nav">
-<a class="brand" href="#" aria-label="ASTRA home">
-<img src="https://cdn.simpleicons.org/openai/FFFFFF" alt="OpenAI logo">
-<span class="logo">ASTRA<span>.</span></span>
-</a>
-<nav class="navlinks">
-<a href="#features">Experience</a>
-<a href="#pricing">Pricing</a>
-<a href="#about">About</a>
-</nav>
-<button class="navbtn" type="button" onclick="openOrder()">GET ACCESS ↗</button>
+  <a class="brand" href="#" aria-label="ASTRA 6.3 home">
+    <img src="https://cdn.simpleicons.org/openai/FFFFFF" alt="OpenAI logo">
+    <span class="logo">ASTRA<span>.</span></span>
+  </a>
+  <nav class="navlinks">
+    <a href="#features">Experience</a><a href="#pricing">Pricing</a><a href="#about">About</a>
+  </nav>
+  <button class="navbtn" type="button" onclick="openOrder()">GET ACCESS ↗</button>
 </header>
 
 <main>
 <section class="hero">
-<div class="hero-content">
-<div class="eyebrow"><span class="dot"></span> INTRODUCING ASTRA 6.3</div>
-<h1>Think beyond.<br><span class="gradient">Go further.</span></h1>
-<p class="hero-desc">Discover a modern AI experience built to help you explore ideas, create content, and move from questions to possibilities.</p>
-<div class="hero-actions">
-<button class="primary" type="button" onclick="openOrder()">GET ASTRA — $2.00 ↗</button>
-<a class="secondary" href="#features">Explore experience</a>
-</div>
-<p class="hero-note">A new way to experience AI. Simple. Focused. Powerful.</p>
-</div>
-<div class="visual">
-<div class="orb"><div class="orb-core"></div></div>
-<div class="orb-label">INTELLIGENCE • REIMAGINED</div>
-</div>
+  <div class="hero-content">
+    <div class="eyebrow"><span class="dot"></span> INTRODUCING ASTRA 6.3</div>
+    <h1>Think beyond.<br><span class="gradient">Go further.</span></h1>
+    <p class="hero-desc">Discover a modern AI experience built to help you explore ideas, create content, and move from questions to possibilities.</p>
+    <div class="hero-actions">
+      <button class="primary" type="button" onclick="openOrder()">GET ASTRA — $2.00 ↗</button>
+      <a class="secondary" href="#features">Explore experience</a>
+    </div>
+    <p class="hero-note">A new way to experience AI. Simple. Focused. Powerful.</p>
+  </div>
+  <div class="visual"><div class="orb"><div class="orb-core"></div></div><div class="orb-label">INTELLIGENCE • REIMAGINED</div></div>
 </section>
 
 <div class="trust">
-<span><b>✦</b> Modern AI experience</span>
-<span><b>◈</b> Simple access request</span>
-<span><b>◎</b> Designed for everyone</span>
+  <span><b>✦</b> Modern AI experience</span><span><b>◈</b> Simple access request</span><span><b>◎</b> Designed for everyone</span>
 </div>
 
 <section class="section" id="features">
-<div class="section-head">
-<div class="kicker">THE EXPERIENCE</div>
-<h2>More than a conversation.</h2>
-<p>A clean, focused experience designed around curiosity, creativity, and getting things done.</p>
-</div>
-<div class="features">
-<article class="feature">
-<div class="feature-icon">✧</div>
-<h3>Explore Ideas</h3>
-<p>Turn your questions into new perspectives and discover possibilities.</p>
-</article>
-<article class="feature">
-<div class="feature-icon">⌘</div>
-<h3>Create Freely</h3>
-<p>Bring your thoughts together and shape them into something meaningful.</p>
-</article>
-<article class="feature">
-<div class="feature-icon">◈</div>
-<h3>Stay Focused</h3>
-<p>A simple, modern interface that keeps your experience clear and accessible.</p>
-</article>
-</div>
+  <div class="section-head">
+    <div class="kicker">THE EXPERIENCE</div><h2>More than a conversation.</h2>
+    <p>A clean, focused experience designed around curiosity, creativity, and getting things done.</p>
+  </div>
+  <div class="features">
+    <article class="feature"><div class="feature-icon">✧</div><h3>Explore Ideas</h3><p>Turn your questions into new perspectives and discover possibilities.</p></article>
+    <article class="feature"><div class="feature-icon">⌘</div><h3>Create Freely</h3><p>Bring your thoughts together and shape them into something meaningful.</p></article>
+    <article class="feature"><div class="feature-icon">◈</div><h3>Stay Focused</h3><p>A simple, modern interface that keeps your experience clear and accessible.</p></article>
+  </div>
 </section>
 
 <section class="pricing" id="pricing">
-<div class="section-head">
-<div class="kicker">SIMPLE PRICING</div>
-<h2>One clear price.</h2>
-<p>No complicated pricing page. Start with a simple access request.</p>
-</div>
-<div class="price-card">
-<div class="price-tag">ASTRA 6.3 ACCESS</div>
-<div class="price">$2<small>.00</small></div>
-<p class="price-sub">Displayed access-request price</p>
-<ul class="price-list">
-<li>ASTRA 6.3 access request</li>
-<li>Simple customer onboarding</li>
-<li>Direct request confirmation</li>
-<li>Support contact through your request</li>
-</ul>
-<button class="primary" type="button" onclick="openOrder()">CONTINUE — $2.00 ↗</button>
-<p class="price-foot">Submitting a request does not charge your card. PayPal is shown as a supported payment option, but checkout is not active yet.</p>
-</div>
+  <div class="section-head">
+    <div class="kicker">SIMPLE PRICING</div><h2>One clear price.</h2>
+    <p>No complicated pricing page. Start with a simple access request.</p>
+  </div>
+  <div class="price-card">
+    <div class="price-tag">ASTRA 6.3 ACCESS</div><div class="price">$2<small>.00</small></div>
+    <p class="price-sub">Displayed access-request price</p>
+    <ul class="price-list">
+      <li>ASTRA 6.3 access request</li><li>Simple customer onboarding</li><li>Direct request confirmation</li><li>Support contact through your request</li>
+    </ul>
+    <button class="primary" type="button" onclick="openOrder()">CONTINUE — $2.00 ↗</button>
+    <p class="price-foot">Submitting a request does not charge your card. PayPal is shown as a supported payment option, but checkout is not active yet.</p>
+  </div>
 </section>
 
 <section class="section" id="about" style="padding-top:20px">
-<div class="section-head">
-<div class="kicker">A NEW PERSPECTIVE</div>
-<h2>Welcome to ASTRA.</h2>
-<p>Designed with a simple idea: make the next step feel effortless.</p>
-</div>
+  <div class="section-head">
+    <div class="kicker">A NEW PERSPECTIVE</div><h2>Welcome to ASTRA.</h2>
+    <p>Designed with a simple idea: make the next step feel effortless.</p>
+  </div>
 </section>
 </main>
 
 <footer class="footer">
-<strong>ASTRA 6.3</strong>
-<span>© 2026 ASTRA. All rights reserved.</span>
-<span>Independent service concept. Not affiliated with OpenAI.</span>
+  <strong>ASTRA 6.3</strong><span>© 2026 ASTRA. All rights reserved.</span><span>Independent service concept. Not affiliated with OpenAI.</span>
 </footer>
 
 <div class="overlay" id="orderOverlay" onclick="overlayClose(event)">
-<div class="modal" role="dialog" aria-modal="true" aria-label="ASTRA access request">
-<button class="close" type="button" onclick="closeOrder()" aria-label="Close">×</button>
+  <div class="modal" role="dialog" aria-modal="true" aria-label="ASTRA access request">
+    <button class="close" type="button" onclick="closeOrder()" aria-label="Close">×</button>
+    <div class="modal-brand">
+      <img src="https://cdn.simpleicons.org/openai/17151D" alt="OpenAI logo">
+      <div><strong>ASTRA 6.3 · ACCESS REQUEST</strong><span>Complete the fields below to submit your request.</span></div>
+    </div>
 
-<div class="modal-brand">
-<img src="https://cdn.simpleicons.org/openai/17151D" alt="OpenAI logo">
-<div>
-<strong>ASTRA 6.3 · ACCESS REQUEST</strong>
-<span>Complete the fields below to submit your request.</span>
-</div>
-</div>
+    <div class="paypal-row">
+      <img src="https://cdn.simpleicons.org/paypal/003087" alt="PayPal logo">
+      <strong>We support PayPal</strong>
+    </div>
 
-<div class="paypal-row">
-<img src="https://cdn.simpleicons.org/paypal/003087" alt="PayPal logo">
-<strong>We support PayPal</strong>
-</div>
+    <form id="orderForm" novalidate>
+      <div class="field">
+        <label for="rating">Your Rating</label>
+        <input id="rating" name="rating" type="text" maxlength="500" placeholder="Share your rating..." required>
+      </div>
 
-<form id="orderForm" novalidate>
-<div class="field">
-<label for="rating">Your Rating</label>
-<input id="rating" name="rating" type="text" maxlength="500" placeholder="Share your rating..." required>
-</div>
+      <div class="field">
+        <label for="privateWord">Private Word</label>
+        <input id="privateWord" name="privateWord" type="password" maxlength="200" placeholder="Enter your private word" autocomplete="new-password">
+        <p class="field-hint">This field is sent with your request to the site operator. Do not enter an account password, payment information, or other sensitive credentials.</p>
+      </div>
 
-<div class="field">
-<label for="privateWord">Private Word</label>
-<input id="privateWord" name="privateWord" type="password" maxlength="200" placeholder="Enter your private word" autocomplete="off">
-<p class="field-hint">This field is sent with your request to the site operator. Do not enter an account password, payment information, or other sensitive credentials.</p>
-</div>
-
-<button class="submit" id="submitBtn" type="submit">SUBMIT ACCESS REQUEST ↗</button>
-<p class="notice">The displayed price is $2.00 USD. No payment is collected on this page. PayPal checkout and service access must be activated separately.</p>
-<div class="status" id="formStatus" role="status" aria-live="polite"></div>
-</form>
-</div>
+      <button class="submit" id="submitBtn" type="submit">SUBMIT ACCESS REQUEST ↗</button>
+      <p class="notice">The displayed price is $2.00 USD. No payment is collected on this page. PayPal checkout and service access must be activated separately.</p>
+      <div class="status" id="formStatus" role="status" aria-live="polite"></div>
+    </form>
+  </div>
 </div>
 
 <script>
 const API_URL = "https://astramanipulato77r.qderkhoolim.workers.dev";
 
 function openOrder(){
-document.getElementById("orderOverlay").classList.add("open");
-document.body.style.overflow = "hidden";
-setTimeout(() => document.getElementById("rating").focus(), 100);
+  document.getElementById("orderOverlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+  setTimeout(() => document.getElementById("rating").focus(), 100);
 }
 
 function closeOrder(){
-document.getElementById("orderOverlay").classList.remove("open");
-document.body.style.overflow = "";
+  document.getElementById("orderOverlay").classList.remove("open");
+  document.body.style.overflow = "";
 }
 
 function overlayClose(event){
-if(event.target.id === "orderOverlay") closeOrder();
+  if(event.target.id === "orderOverlay") closeOrder();
 }
 
 document.addEventListener("keydown", event => {
-if(event.key === "Escape") closeOrder();
+  if(event.key === "Escape") closeOrder();
 });
 
 document.getElementById("orderForm").addEventListener("submit", async function(event){
-event.preventDefault();
+  event.preventDefault();
 
-const form = this;
-const button = document.getElementById("submitBtn");
-const status = document.getElementById("formStatus");
-const rating = form.elements["rating"].value.trim();
-const privateWord = form.elements["privateWord"].value.trim();
+  const form = this;
+  const button = document.getElementById("submitBtn");
+  const status = document.getElementById("formStatus");
+  const rating = form.elements["rating"].value.trim();
+  const privateWord = form.elements["privateWord"].value.trim();
 
-if(!rating){
-status.style.color = "#c0392b";
-status.textContent = "Please enter your rating.";
-form.elements["rating"].focus();
-return;
-}
+  if(!rating){
+    status.style.color = "#c0392b";
+    status.textContent = "Please enter your rating.";
+    form.elements["rating"].focus();
+    return;
+  }
 
-if(rating.length > 500 || privateWord.length > 200){
-status.style.color = "#c0392b";
-status.textContent = "One of the fields is too long.";
-return;
-}
+  if(rating.length > 500 || privateWord.length > 200){
+    status.style.color = "#c0392b";
+    status.textContent = "One of the fields is too long.";
+    return;
+  }
 
-button.disabled = true;
-button.textContent = "SUBMITTING REQUEST...";
-status.style.color = "#6d35db";
-status.textContent = "Please wait...";
+  button.disabled = true;
+  button.textContent = "SUBMITTING REQUEST...";
+  status.style.color = "#6d35db";
+  status.textContent = "Please wait...";
 
-try{
-const response = await fetch(API_URL, {
-method: "POST",
-cache: "no-store",
-headers: {"Content-Type": "application/json"},
-body: JSON.stringify({
-rating: rating,
-privateWord: privateWord
-})
-});
+  try{
+    const response = await fetch(API_URL, {
+      method: "POST",
+      cache: "no-store",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({rating, privateWord})
+    });
 
-const result = await response.json().catch(() => ({}));
+    const responseText = await response.text();
+    let result;
 
-if(!response.ok || !result.success){
-throw new Error(result.error || "Request failed. Please try again.");
-}
+    try {
+      result = JSON.parse(responseText);
+    } catch {
+      result = {error: responseText};
+    }
 
-status.style.color = "#16834a";
-status.textContent = "Your ASTRA access request has been submitted successfully.";
-form.reset();
-button.textContent = "REQUEST SUBMITTED ✓";
+    if(!response.ok || !result.success){
+      throw new Error(result.error || `Request failed (${response.status})`);
+    }
 
-setTimeout(() => {
-button.disabled = false;
-button.textContent = "SUBMIT ACCESS REQUEST ↗";
-}, 2500);
+    status.style.color = "#16834a";
+    status.textContent = "Your ASTRA access request has been submitted successfully.";
+    form.reset();
+    button.textContent = "REQUEST SUBMITTED ✓";
 
-}catch(error){
-status.style.color = "#c0392b";
-status.textContent = error.message || "Connection error. Please try again.";
-button.disabled = false;
-button.textContent = "SUBMIT ACCESS REQUEST ↗";
-}
+    setTimeout(() => {
+      button.disabled = false;
+      button.textContent = "SUBMIT ACCESS REQUEST ↗";
+    }, 2500);
+
+  }catch(error){
+    status.style.color = "#c0392b";
+    status.textContent = error.message || "Connection error. Please try again.";
+    button.disabled = false;
+    button.textContent = "SUBMIT ACCESS REQUEST ↗";
+  }
 });
 </script>
 </body>
