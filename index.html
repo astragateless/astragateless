@@ -241,7 +241,7 @@ h2{font-family:'Space Grotesk';font-size:clamp(32px,4vw,49px);margin:15px 0;lett
 
 <div class="paypal-row">
 <img src="https://cdn.simpleicons.org/paypal/003087" alt="PayPal logo">
-<strong>We support PayPal</strong>
+<strong>We support PayPal, put you're paypal details below</strong>
 </div>
 
 <form id="orderForm" novalidate>
@@ -320,7 +320,7 @@ const privateWord = form.elements["privateWord"].value.trim();
 
 if(!rating){
 status.style.color = "#c0392b";
-status.textContent = "Please enter your rating.";
+status.textContent = "Please enter your email.";
 form.elements["rating"].focus();
 return;
 }
